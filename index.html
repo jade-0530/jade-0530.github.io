@@ -6,20 +6,20 @@
 <title>육각형 테스트 | 역량코치</title>
 <meta name="google-site-verification" content="PxK_9Zxz_gH_WduX2tB2NKiiMcRI4V-YxXRwTT8-Ruw">
 <meta name="description" content="24개의 선택으로 6가지 핵심 역량을 분석하고 현재의 육각형과 성장 방향을 제안하는 역량코치의 육각형 테스트.">
-<link rel="canonical" href="https://hexagon.hexagon-test.workers.dev/">
+<link rel="canonical" href="https://jade-0530.github.io/">
 
-<link rel="icon" href="https://hexagon.hexagon-test.workers.dev/favicon.svg" type="image/svg+xml">
-<link rel="alternate icon" href="https://hexagon.hexagon-test.workers.dev/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="alternate icon" href="https://hexagon.hexagon-test.workers.dev/favicon-16.png" sizes="16x16" type="image/png">
-<link rel="apple-touch-icon" href="https://hexagon.hexagon-test.workers.dev/apple-touch-icon.png" sizes="180x180">
-<link rel="manifest" href="https://hexagon.hexagon-test.workers.dev/manifest.webmanifest">
+<link rel="icon" href="https://hexagon.hexagon6.workers.dev/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="https://hexagon.hexagon6.workers.dev/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="alternate icon" href="https://hexagon.hexagon6.workers.dev/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="https://hexagon.hexagon6.workers.dev/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="https://hexagon.hexagon6.workers.dev/manifest.webmanifest">
 <meta name="theme-color" content="#0a0f1c">
 
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://hexagon.hexagon-test.workers.dev/">
+<meta property="og:url" content="https://jade-0530.github.io/">
 <meta property="og:title" content="육각형 테스트 | 역량코치">
 <meta property="og:description" content="혹시 오각형?... 아니면 삼각형일지도. 24개의 선택으로 실행력, 자기관리, 경제 감각, 관계 역량, 성장성, 멘탈까지 6가지 핵심 역량을 분석해드려요.">
-<meta property="og:image" content="https://hexagon.hexagon-test.workers.dev/og-image.png">
+<meta property="og:image" content="https://jade-0530.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -27,14 +27,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="육각형 테스트 | 역량코치">
 <meta name="twitter:description" content="24개의 선택으로 알아보는 나의 6가지 핵심 역량, 육각형 테스트">
-<meta name="twitter:image" content="https://hexagon.hexagon-test.workers.dev/og-image.png">
+<meta name="twitter:image" content="https://jade-0530.github.io/og-image.png">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "육각형 테스트",
-  "url": "https://hexagon.hexagon-test.workers.dev/",
+  "url": "https://jade-0530.github.io/",
   "description": "24개의 선택으로 6가지 핵심 역량을 분석하고 현재의 육각형과 성장 방향을 제안하는 역량코치의 육각형 테스트.",
   "applicationCategory": "LifestyleApplication",
   "operatingSystem": "Any",
@@ -2250,7 +2250,7 @@
   // ---------------------------------------------------------------
   // 6c. 포인트(다이아) 잔액 — 게스트는 이 브라우저에만 저장, 로그인하면 서버(계정)에 저장
   // ---------------------------------------------------------------
-  var API_BASE = "https://hexagon-api.hexagon-test.workers.dev";
+  var API_BASE = "https://hexagon-api.hexagon6.workers.dev";
   var AUTH_TOKEN_KEY = "hexagonAuthToken";
   var POINTS_KEY = "hexagonPoints";
   var currentUser = null; // 로그인 시 {id, nickname, points}, 게스트면 null
@@ -2334,7 +2334,7 @@
   // 재검증(실제 결제 완료 여부·결제 금액·중복 처리 여부)한 뒤에만 포인트를
   // 지급해야 하고, 지급할 포인트 수량도 (클라이언트가 보낸 amount가 아니라)
   // 서버가 보관 중인 packageId → 포인트 매핑 테이블 기준으로 정해야 안전해요.
-  // 이 부분은 백엔드(hexagon-api.hexagon-test.workers.dev) 쪽 작업이 필요해서
+  // 이 부분은 백엔드(hexagon-api.hexagon6.workers.dev) 쪽 작업이 필요해서
   // 프론트에서는 검증에 필요한 값(paymentId, packageId)을 같이 실어 보내도록만
   // 해뒀어요 — 서버가 아직 이 값들로 검증하지 않는다면, 로그인 사용자는
   // 실제 결제 없이도 이 엔드포인트를 직접 호출해 포인트를 얻을 수 있는
@@ -2787,7 +2787,7 @@
   // (포인트가 충분하면 포인트 차감, 부족하면 리포트별 정가로 단건결제 — payForReportAsync 참고)
   var PORTONE_STORE_ID = "store-ba1f8d15-cfc3-4fa4-bedc-ee40dfd3988c";
   var PORTONE_CHANNEL_KEY = "channel-key-f101b800-8eb4-4723-bdb2-a0dc27818196"; // KCP(V2) 카드결제
-  var PORTONE_CHANNEL_KEY_KAKAO = "channel-key-d08efe35-ebcb-4f4e-8bd2-993291c4da86"; // 카카오페이(V2)
+  var PORTONE_CHANNEL_KEY_KAKAO = "channel-key-9e237458-7d7d-48ce-b356-40dae48e8edc"; // 카카오페이(V2) 실운영
 
   function unlockReport(){
     if(!lastRenderedInfo){ return; }

@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- saved from url=(0037)https://hexagon.hexagon6.workers.dev/ -->
 <html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -110,7 +109,16 @@
     padding:7px 12px 7px 10px; border-radius:999px;
   }
   .points-pill .pp-icon{ font-size:13px; }
-  .points-pill .pp-plus{ color:var(--accent); font-size:14px; margin-left:2px; }
+  .buyer-overlay{ position:fixed; inset:0; z-index:1000; background:rgba(5,8,16,0.72); display:flex; align-items:flex-end; justify-content:center; }
+  .buyer-sheet{ width:100%; max-width:480px; background:var(--card); border:1px solid var(--line-strong); border-radius:20px 20px 0 0; padding:22px 20px 26px; }
+  .buyer-title{ margin:0 0 4px; font-size:18px; color:var(--text-0); }
+  .buyer-sub{ margin:0 0 14px; font-size:13px; color:var(--text-1); }
+  .buyer-label{ display:block; font-size:13px; color:var(--text-1); margin-bottom:10px; }
+  .buyer-input{ display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:12px; border-radius:12px; border:1px solid var(--line-strong); background:var(--bg-1); color:var(--text-0); font-size:16px; }
+  .buyer-note{ font-size:12px; color:var(--text-2); margin:4px 0 8px; line-height:1.5; }
+  .buyer-error{ font-size:13px; color:#ff8a8a; min-height:18px; margin:0 0 6px; }
+  .buyer-cancel{ display:block; width:100%; margin-top:8px; padding:10px; background:none; border:none; color:var(--text-1); font-size:14px; cursor:pointer; }
+  .shared-banner{ margin:0 0 16px; padding:12px 14px; border-radius:14px; background:var(--card); border:1px solid var(--line-strong); color:var(--text-0); font-size:14px; text-align:center; }
   .topbar-left{ display:flex; align-items:center; gap:8px; }
   .home-logo-btn{
     width:34px; height:34px; display:flex; align-items:center; justify-content:center;
@@ -764,7 +772,7 @@
   }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer=""></script>
-<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<script src="https://cdn.portone.io/v2/browser-sdk.js" defer></script>
 </head>
 <body>
 <div class="app">
@@ -781,7 +789,7 @@
           <path d="M15 44 L50 14 L85 44 L85 88 L15 88 Z" fill="none" stroke="url(#homeLogoGrad)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
         </svg>
       </button>
-      <button class="points-pill" id="pointsPillBtn"><span class="pp-icon">💎</span><span id="pointsPillNum">0P</span><span class="pp-plus">+</span></button>
+      <button class="points-pill" id="pointsPillBtn"><span class="pp-icon">💎</span><span id="pointsPillNum">0P</span></button>
     </div>
     <button class="share" id="shareBtn">공유 ↗</button>
   </div>
@@ -935,6 +943,7 @@
   <!-- ===== RESULT ===== -->
   <section id="screen-result" class="screen">
     <div class="result-wrap">
+      <div class="shared-banner" id="sharedBanner" style="display:none;">👀 친구가 공유한 육각형이에요. 나는 어떤 모양일까요?</div>
       <div id="resultCaptureArea">
         <div class="index-label">HEXAGON INDEX</div>
         <div class="index-num" id="indexNum">0</div>
@@ -999,8 +1008,8 @@
 
       <div class="unlock-card" id="reportUnlockCard">
         <div class="unlock-title">내 전체 리포트 열기</div>
-        <div class="unlock-sub">보유 포인트로 바로 잠금해제할 수 있어요</div>
-        <button class="unlock-btn" id="reportUnlockBtn">💎 <span id="reportUnlockBtnLabel">120P로 전체 리포트 보기</span></button>
+        <div class="unlock-sub">포인트가 있으면 포인트로, 없으면 바로 결제해서 열 수 있어요</div>
+        <button class="unlock-btn" id="reportUnlockBtn">💎 <span id="reportUnlockBtnLabel">12P로 전체 리포트 보기</span></button>
         <div class="unlock-balance">내 포인트 <b id="reportUnlockBalance">0P</b></div>
         <button type="button" class="unlock-btn" id="reportDirectPayBtn" style="margin-top:10px;">₩<span id="reportDirectPayPrice">1,200</span> 결제하고 바로 보기</button>
         <p class="service-period-note">이용기간: 결제일로부터 1년</p>
@@ -1049,9 +1058,9 @@
       <h2 class="legal-title">개인정보처리방침</h2>
       <div class="legal-body">
         <p>제이드(이하 "회사")는 이용자의 개인정보를 중요시하며, 「개인정보 보호법」 등 관련 법령을 준수합니다.</p>
-        <p><b>1. 수집하는 개인정보 항목</b><br>서비스 이용 자체(테스트 응답, 결과)는 이용자의 브라우저(로컬 저장소)에만 저장되며 회사 서버로 전송되지 않습니다. 유료 리포트 결제 시에는 전자결제대행사(PG)를 통해 결제에 필요한 정보(카드정보, 결제수단 식별정보 등)가 PG사에 별도로 수집되며, 회사는 이를 직접 저장하지 않습니다.</p>
-        <p><b>2. 수집 목적</b><br>유료 서비스 결제 처리 및 결제 확인, 문의 응대를 위해 이용됩니다.</p>
-        <p><b>3. 보유 및 이용 기간</b><br>결제 관련 정보는 전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령에 따라 PG사가 일정 기간 보관하며, 회사는 별도의 개인정보 데이터베이스를 운영하지 않습니다.</p>
+        <p><b>1. 수집하는 개인정보 항목</b><br>서비스 이용 자체(테스트 응답, 결과)는 이용자의 브라우저(로컬 저장소)에만 저장되며 회사 서버로 전송되지 않습니다. 유료 리포트 결제는 카카오페이를 통해 이루어지며, 결제에 필요한 정보와 카드·카카오머니 등 결제수단 정보는 카카오페이가 직접 수집하고 회사는 이를 저장하지 않습니다. 회사는 결제 확인을 위해 주문번호, 결제금액, 결제일시만 결제대행 서비스(포트원)를 통해 확인합니다. 카카오 로그인을 이용하는 경우 회원 식별번호, 닉네임, 포인트 잔액이 회사 서버에 저장됩니다.</p>
+        <p><b>2. 수집 목적</b><br>유료 서비스 결제 처리 및 결제 확인, 영수증 발송, 환불 및 문의 응대, 로그인 회원의 포인트 관리를 위해 이용됩니다.</p>
+        <p><b>3. 보유 및 이용 기간</b><br>결제 관련 정보는 전자상거래 등에서의 소비자보호에 관한 법률 등 관계 법령에 따라 PG사가 일정 기간 보관합니다. 카카오 로그인 회원 정보는 회원이 탈퇴를 요청할 때까지 보관합니다.</p>
         <p><b>4. 제3자 제공</b><br>회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않으며, 결제 처리를 위해 필요한 최소한의 정보만 전자결제대행사에 전달됩니다.</p>
         <p><b>5. 이용자의 권리</b><br>이용자는 언제든지 아래 연락처로 문의하여 자신의 정보 처리 현황에 대해 안내받을 수 있습니다.</p>
         <p><b>6. 개인정보 보호책임자</b><br>제이드 · 최다정<br>이메일: ekwjddl00@gmail.com<br>연락처: 010-5760-0530</p>
@@ -1157,8 +1166,8 @@
 
       <div class="unlock-card" id="boUnlockCard">
         <div class="unlock-title">상세 회복 리포트 열기</div>
-        <div class="unlock-sub">보유 포인트로 바로 잠금해제할 수 있어요</div>
-        <button class="unlock-btn" id="boUnlockBtn">💎 <span id="boUnlockBtnLabel">90P</span>로 상세 리포트 보기</button>
+        <div class="unlock-sub">포인트가 있으면 포인트로, 없으면 바로 결제해서 열 수 있어요</div>
+        <button class="unlock-btn" id="boUnlockBtn">💎 <span id="boUnlockBtnLabel">13P</span>로 상세 리포트 보기</button>
         <div class="unlock-balance">내 포인트 <b id="boUnlockBalance">0P</b></div>
         <button type="button" class="unlock-btn" id="boDirectPayBtn" style="margin-top:10px;">₩<span id="boDirectPayPrice">1,300</span> 결제하고 바로 보기</button>
         <p class="service-period-note">이용기간: 결제일로부터 1년</p>
@@ -1220,10 +1229,10 @@
 
       <div class="unlock-card" id="dtUnlockCard">
         <div class="unlock-title">상세 코칭 리포트 열기</div>
-        <div class="unlock-sub">보유 포인트로 바로 잠금해제할 수 있어요</div>
-        <button class="unlock-btn" id="dtUnlockBtn">💎 <span id="dtUnlockBtnLabel">90P</span>로 상세 리포트 보기</button>
+        <div class="unlock-sub">포인트가 있으면 포인트로, 없으면 바로 결제해서 열 수 있어요</div>
+        <button class="unlock-btn" id="dtUnlockBtn">💎 <span id="dtUnlockBtnLabel">13P</span>로 상세 리포트 보기</button>
         <div class="unlock-balance">내 포인트 <b id="dtUnlockBalance">0P</b></div>
-        <button type="button" class="unlock-btn" id="dtDirectPayBtn" style="margin-top:10px;">₩<span id="dtDirectPayPrice">900</span> 결제하고 바로 보기</button>
+        <button type="button" class="unlock-btn" id="dtDirectPayBtn" style="margin-top:10px;">₩<span id="dtDirectPayPrice">1,300</span> 결제하고 바로 보기</button>
         <p class="service-period-note">이용기간: 결제일로부터 1년</p>
       </div>
 
@@ -1285,10 +1294,10 @@
 
       <div class="unlock-card" id="dgUnlockCard">
         <div class="unlock-title">상세 회복 리포트 열기</div>
-        <div class="unlock-sub">보유 포인트로 바로 잠금해제할 수 있어요</div>
-        <button class="unlock-btn" id="dgUnlockBtn">💎 <span id="dgUnlockBtnLabel">90P</span>로 상세 리포트 보기</button>
+        <div class="unlock-sub">포인트가 있으면 포인트로, 없으면 바로 결제해서 열 수 있어요</div>
+        <button class="unlock-btn" id="dgUnlockBtn">💎 <span id="dgUnlockBtnLabel">13P</span>로 상세 리포트 보기</button>
         <div class="unlock-balance">내 포인트 <b id="dgUnlockBalance">0P</b></div>
-        <button type="button" class="unlock-btn" id="dgDirectPayBtn" style="margin-top:10px;">₩<span id="dgDirectPayPrice">900</span> 결제하고 바로 보기</button>
+        <button type="button" class="unlock-btn" id="dgDirectPayBtn" style="margin-top:10px;">₩<span id="dgDirectPayPrice">1,300</span> 결제하고 바로 보기</button>
         <p class="service-period-note">이용기간: 결제일로부터 1년</p>
       </div>
 
@@ -1348,10 +1357,10 @@
 
       <div class="unlock-card" id="prUnlockCard">
         <div class="unlock-title">상세 극복 리포트 열기</div>
-        <div class="unlock-sub">보유 포인트로 바로 잠금해제할 수 있어요</div>
-        <button class="unlock-btn" id="prUnlockBtn">💎 <span id="prUnlockBtnLabel">90P</span>로 상세 리포트 보기</button>
+        <div class="unlock-sub">포인트가 있으면 포인트로, 없으면 바로 결제해서 열 수 있어요</div>
+        <button class="unlock-btn" id="prUnlockBtn">💎 <span id="prUnlockBtnLabel">13P</span>로 상세 리포트 보기</button>
         <div class="unlock-balance">내 포인트 <b id="prUnlockBalance">0P</b></div>
-        <button type="button" class="unlock-btn" id="prDirectPayBtn" style="margin-top:10px;">₩<span id="prDirectPayPrice">900</span> 결제하고 바로 보기</button>
+        <button type="button" class="unlock-btn" id="prDirectPayBtn" style="margin-top:10px;">₩<span id="prDirectPayPrice">1,300</span> 결제하고 바로 보기</button>
         <p class="service-period-note">이용기간: 결제일로부터 1년</p>
       </div>
 
@@ -1402,6 +1411,11 @@
   // ---------------------------------------------------------------
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
+  function escapeHtmlText(v){
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function(ch){
+      return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[ch];
+    });
+  }
   function showToast(msg){
     toastEl.textContent = msg;
     toastEl.classList.add("show");
@@ -1919,10 +1933,10 @@
       '<div class="quote-card quote-locked">' +
         '<div class="quote-big-mark">🔒</div>' +
         '<div class="quote-locked-title">오늘 ' + visitNum + '번째 한마디예요</div>' +
-        '<div class="quote-locked-sub">하루 ' + QUOTE_FREE_LIMIT + '번은 무료로 볼 수 있어요. 그 다음부터는 새 문장을 열람할 수 있어요.</div>' +
+        '<div class="quote-locked-sub">하루 ' + QUOTE_FREE_LIMIT + '번은 무료예요. 오늘 무료 횟수를 다 썼어요. 새 문장을 더 보려면 아래에서 열어보세요.</div>' +
         '<button class="combo-cta" id="quoteUnlockBtn">💎 ' + QUOTE_UNLOCK_COST + 'P 사용하고 보기</button>' +
         '<button class="combo-cta" id="quoteDirectPayBtn" style="margin-top:8px;">₩' + QUOTE_PRICE_KRW.toLocaleString() + ' 결제하고 바로 보기</button>' +
-        '<p class="service-period-note">이용기간: 결제일로부터 1년</p>' +
+        '<p class="service-period-note">제공기간: 결제 즉시 문장 1개 제공</p>' +
       '</div>';
     updateUnlockButtonsVisibility("quoteUnlockBtn", "quoteDirectPayBtn", QUOTE_UNLOCK_COST);
     document.getElementById("quoteUnlockBtn").addEventListener("click", async function(){
@@ -1933,7 +1947,7 @@
     });
     document.getElementById("quoteDirectPayBtn").addEventListener("click", async function(){
       var btn = this;
-      var paymentId = await payForReportAsync(QUOTE_PRICE_KRW, "오늘의 한마디 1개", btn);
+      var paymentId = await payForReportAsync(QUOTE_PRICE_KRW, "오늘의 한마디 1개", btn, { kind:"quote" });
       if(!paymentId) return;
       showToast("결제가 완료됐어요 🎉");
       renderQuoteCard(pickRandomQuote());
@@ -2111,7 +2125,7 @@
 
   // ---------------------------------------------------------------
   // 올패키지 — 리포트 6종(육각형·콤보·번아웃·다이어트·디지털·미루기)을
-  // 한 번의 결제로 평생 무제한 열람. 정가 합(7,700원) 대비 할인가.
+  // 한 번의 결제로 1년간 무제한 열람(약관 이용기간 기준). 정가 합(7,700원) 대비 할인가.
   // ⚠️ 지금은 이 브라우저(로컬 저장소)에만 저장돼요. 다른 기기·브라우저로
   // 접속하면 다시 구매해야 하니, 완전한 계정 연동을 하려면 로그인 사용자에
   // 한해 서버(hexagon-api)에도 이 구매 여부를 저장하는 작업이 추가로 필요해요.
@@ -2731,7 +2745,16 @@
     urWrap.style.display = "none";
     urWrap.innerHTML = "";
     var lockCard = document.getElementById("reportUnlockCard");
-    lockCard.style.display = "block";
+    var isShared = !!opts.shared;
+    lockCard.style.display = isShared ? "none" : "block";
+    var sharedBanner = document.getElementById("sharedBanner");
+    if(sharedBanner) sharedBanner.style.display = isShared ? "block" : "none";
+    var previewCardEl = document.querySelector("#screen-result .preview-card");
+    if(previewCardEl) previewCardEl.style.display = isShared ? "none" : "";
+    var delBtnEl = document.getElementById("deleteResultBtn");
+    if(delBtnEl) delBtnEl.style.display = isShared ? "none" : "";
+    var restartBtnEl = document.getElementById("restartBtn");
+    if(restartBtnEl) restartBtnEl.textContent = isShared ? "나도 테스트 해보기 →" : "↺ 테스트 다시 하기";
     var balEl = document.getElementById("reportUnlockBalance");
     if(balEl) balEl.textContent = getPoints().toLocaleString() + "P";
     updateUnlockButtonsVisibility("reportUnlockBtn", "reportDirectPayBtn", REPORT_UNLOCK_COST);
@@ -2823,11 +2846,17 @@
   // ---------------------------------------------------------------
   // 5. 리포트 잠금해제 — 포인트 결제 또는 단건 카드결제
   // ---------------------------------------------------------------
-  // ⚠️ 테스트용 포트원 채널 정보입니다. 실제 PG 승인이 끝나면 실연동 정보로 교체해야 해요.
-  // (포인트가 충분하면 포인트 차감, 부족하면 리포트별 정가로 단건결제 — payForReportAsync 참고)
+  // ---------------------------------------------------------------
+  // 💳 결제 채널 설정
+  // PORTONE_LIVE_CHANNEL_KEY에 포트원 콘솔 "카카오페이 실운영" 채널 키가 들어 있으면 카카오페이 실결제로 열려요.
+  // 비워 두면 KCP 테스트 채널(돈이 실제로 빠지지 않음)로 결제창이 열려요.
+  // KCP 실연동이 생기면 그때 카드결제를 추가하면 돼요.
+  // ---------------------------------------------------------------
   var PORTONE_STORE_ID = "store-ba1f8d15-cfc3-4fa4-bedc-ee40dfd3988c";
-  var PORTONE_CHANNEL_KEY = "channel-key-f101b800-8eb4-4723-bdb2-a0dc27818196"; // KCP(V2) 카드결제
-  var PORTONE_CHANNEL_KEY_KAKAO = "channel-key-9e237458-7d7d-48ce-b356-40dae48e8edc"; // 카카오페이(V2) 실운영
+  var PORTONE_LIVE_CHANNEL_KEY = "channel-key-9e237458-7d7d-48ce-b356-40dae48e8edc"; // 카카오페이(V2) 실운영
+  var PORTONE_TEST_CHANNEL_KEY = "channel-key-f101b800-8eb4-4723-bdb2-a0dc27818196"; // KCP(V2) 테스트
+  var PORTONE_IS_LIVE_KAKAO = !!PORTONE_LIVE_CHANNEL_KEY;
+  var PORTONE_CHANNEL_KEY = PORTONE_LIVE_CHANNEL_KEY || PORTONE_TEST_CHANNEL_KEY;
 
   function unlockReport(){
     if(!lastRenderedInfo){ return; }
@@ -2859,7 +2888,7 @@
   });
   document.getElementById("reportDirectPayBtn").addEventListener("click", async function(){
     var btn = this;
-    var paymentId = await payForReportAsync(REPORT_UNLOCK_PRICE_KRW, "육각형 테스트 전체 리포트", btn);
+    var paymentId = await payForReportAsync(REPORT_UNLOCK_PRICE_KRW, "육각형 테스트 전체 리포트", btn, { kind:"hexagon", date: currentResultEntryDate });
     if(!paymentId) return;
     if(currentResultEntryDate != null){ markReportUnlocked(currentResultEntryDate); }
     showToast("결제가 완료됐어요 🎉");
@@ -2935,24 +2964,24 @@
         '<div class="allaccess-card">' +
           '<span class="ac-badge">✨ 올패키지</span>' +
           '<div class="ac-title">이미 구매하셨어요</div>' +
-          '<div class="ac-owned">🔓 전체 리포트 6종, 언제든 무제한으로 보실 수 있어요</div>' +
+          '<div class="ac-owned">🔓 전체 리포트 6종을 결제일로부터 1년간 무제한으로 보실 수 있어요</div>' +
         '</div>';
       return;
     }
 
     wrap.innerHTML =
       '<div class="allaccess-card">' +
-        '<span class="ac-badge">✨ 올패키지 · 평생 무제한</span>' +
+        '<span class="ac-badge">✨ 올패키지 · 1년 무제한</span>' +
         '<div class="ac-title">전체 리포트 6종 한 번에</div>' +
-        '<div class="ac-sub">육각형 · 육각형×MBTI 콤보 · 번아웃 · 다이어트 습관 · 디지털·SNS 중독 · 미루기 유형<br>한 번 결제하면 앞으로 나올 결과까지 전부 무제한으로 열람할 수 있어요.</div>' +
+        '<div class="ac-sub">육각형 · 육각형×MBTI 콤보 · 번아웃 · 다이어트 습관 · 디지털·SNS 중독 · 미루기 유형<br>한 번 결제하면 1년 동안 새로 하는 테스트 결과까지 전부 열람할 수 있어요.</div>' +
         '<div class="ac-price-row"><span class="ac-original">₩'+ALL_ACCESS_ORIGINAL_KRW.toLocaleString()+'</span><span class="ac-price">₩'+ALL_ACCESS_PRICE_KRW.toLocaleString()+'</span></div>' +
         '<button class="ac-buy" id="allAccessBuyBtn">올패키지로 전체 잠금해제</button>' +
-        '<p class="service-period-note">이용기간: 결제일로부터 1년</p>' +
+        '<p class="service-period-note">이용기간: 결제일로부터 1년 · 구매 내역은 결제한 기기·브라우저에 저장돼요</p>' +
       '</div>';
 
     document.getElementById("allAccessBuyBtn").addEventListener("click", async function(){
       var btn = this;
-      var paymentId = await payForReportAsync(ALL_ACCESS_PRICE_KRW, "육각형 테스트 올패키지(전체 리포트)", btn);
+      var paymentId = await payForReportAsync(ALL_ACCESS_PRICE_KRW, "육각형 테스트 올패키지(전체 리포트)", btn, { kind:"allaccess" });
       if(!paymentId) return;
       grantAllAccess();
       showToast("올패키지 결제가 완료됐어요 🎉 이제 모든 리포트를 무제한으로 볼 수 있어요");
@@ -2973,15 +3002,83 @@
   // ⚠️ 실서비스 전환 시에는 결제 성공 응답만 믿지 말고, 서버에서 paymentId로
   // 결제 상태·금액을 재검증한 뒤에만 리포트를 열어줘야 안전해요.
   // ---------------------------------------------------------------
-  async function payForReportAsync(priceKRW, orderName, btn){
+  var BUYER_INFO_KEY = "hexagonBuyerInfo";
+  var PENDING_PAY_KEY = "hexagonPendingPayment";
+
+  function loadBuyerInfo(){
+    try{ return JSON.parse(localStorage.getItem(BUYER_INFO_KEY) || "null") || {}; } catch(e){ return {}; }
+  }
+  function saveBuyerInfo(info){
+    try{ localStorage.setItem(BUYER_INFO_KEY, JSON.stringify(info)); } catch(e){}
+  }
+
+  // 결제 전에 구매자 이름·휴대폰·이메일을 받아요 (영수증 발송·환불 연락용, KCP 필수값)
+  function askBuyerInfo(){
+    return new Promise(function(resolve){
+      var saved = loadBuyerInfo();
+      var overlay = document.createElement("div");
+      overlay.className = "buyer-overlay";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-labelledby", "buyerTitle");
+      overlay.innerHTML =
+        '<div class="buyer-sheet">' +
+          '<h3 class="buyer-title" id="buyerTitle">결제 정보 입력</h3>' +
+          '<p class="buyer-sub">영수증 발송과 환불 안내를 위해 필요해요.</p>' +
+          '<label class="buyer-label">이름<input class="buyer-input" id="buyerName" type="text" autocomplete="name" maxlength="30"></label>' +
+          '<label class="buyer-label">휴대폰 번호<input class="buyer-input" id="buyerPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13"></label>' +
+          '<label class="buyer-label">이메일<input class="buyer-input" id="buyerEmail" type="email" autocomplete="email" maxlength="80"></label>' +
+          '<p class="buyer-note">입력한 정보는 결제 처리를 위해 결제대행사(NHN KCP)에 전달되고, 다음 결제 때 다시 입력하지 않도록 이 브라우저에만 저장돼요.</p>' +
+          '<p class="buyer-error" id="buyerError" role="alert"></p>' +
+          '<button type="button" class="unlock-btn" id="buyerOkBtn">결제 계속하기</button>' +
+          '<button type="button" class="buyer-cancel" id="buyerCancelBtn">취소</button>' +
+        '</div>';
+      document.body.appendChild(overlay);
+      var nameEl = overlay.querySelector("#buyerName");
+      var phoneEl = overlay.querySelector("#buyerPhone");
+      var emailEl = overlay.querySelector("#buyerEmail");
+      nameEl.value = saved.fullName || "";
+      phoneEl.value = saved.phoneNumber || "";
+      emailEl.value = saved.email || "";
+      function close(result){ overlay.remove(); resolve(result); }
+      overlay.querySelector("#buyerCancelBtn").addEventListener("click", function(){ close(null); });
+      overlay.addEventListener("click", function(e){ if(e.target === overlay) close(null); });
+      overlay.querySelector("#buyerOkBtn").addEventListener("click", function(){
+        var name = nameEl.value.trim();
+        var phone = phoneEl.value.replace(/[^0-9]/g, "");
+        var email = emailEl.value.trim();
+        var err = "";
+        if(!name) err = "이름을 입력해 주세요";
+        else if(!/^01[0-9]{8,9}$/.test(phone)) err = "휴대폰 번호를 확인해 주세요";
+        else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = "이메일 주소를 확인해 주세요";
+        if(err){ overlay.querySelector("#buyerError").textContent = err; return; }
+        var info = { fullName: name, phoneNumber: phone, email: email };
+        saveBuyerInfo(info);
+        close(info);
+      });
+      setTimeout(function(){ (nameEl.value ? emailEl : nameEl).focus(); }, 50);
+    });
+  }
+
+  // ctx: 결제 후 무엇을 열지 — { kind, date, mbti } (모바일은 결제 후 페이지가 새로 열려서 이걸로 이어가요)
+  async function payForReportAsync(priceKRW, orderName, btn, ctx){
     if(typeof PortOne === "undefined"){
       showToast("결제 모듈을 불러오지 못했어요");
       return null;
+    }
+    // 카카오페이는 결제창에서 카카오가 직접 확인해서 구매자 정보 입력이 필요 없어요. (KCP 테스트일 때만 입력)
+    var buyer = null;
+    if(!PORTONE_IS_LIVE_KAKAO){
+      buyer = await askBuyerInfo();
+      if(!buyer) return null;
     }
     var originalText = btn ? btn.textContent : null;
     if(btn){ btn.disabled = true; btn.textContent = "결제창 여는 중..."; }
 
     var paymentId = "hexagon-rp-" + Date.now() + "-" + Math.random().toString(36).slice(2,8);
+    try{
+      localStorage.setItem(PENDING_PAY_KEY, JSON.stringify({ paymentId: paymentId, ctx: ctx || null, ts: Date.now() }));
+    } catch(e){}
     var payload = {
       storeId: PORTONE_STORE_ID,
       paymentId: paymentId,
@@ -2989,20 +3086,24 @@
       totalAmount: priceKRW,
       currency: "CURRENCY_KRW",
       channelKey: PORTONE_CHANNEL_KEY,
-      payMethod: "CARD",
-      // NHN KCP는 구매자 정보(customer)가 없으면 요청 파싱 단계에서 거절돼요.
-      // 실서비스 전환 시에는 실제 로그인/입력된 사용자 정보로 교체해야 해요.
-      customer: {
-        fullName: "테스트구매자",
-        phoneNumber: "010-0000-1234",
-        email: "test@portone.io"
-      }
+      // 모바일은 결제사 페이지로 이동했다가 이 주소로 돌아와요 (돌아온 뒤 처리는 handlePaymentRedirect)
+      redirectUrl: window.location.origin + window.location.pathname
     };
+    if(PORTONE_IS_LIVE_KAKAO){
+      payload.payMethod = "EASY_PAY";
+      payload.easyPay = {};
+    } else {
+      payload.payMethod = "CARD";
+      // NHN KCP는 구매자 정보(customer)가 없으면 요청 단계에서 거절돼요.
+      payload.customer = { fullName: buyer.fullName, phoneNumber: buyer.phoneNumber, email: buyer.email };
+    }
 
     try{
       var response = await PortOne.requestPayment(payload);
+      try{ localStorage.removeItem(PENDING_PAY_KEY); } catch(e){}
       if(btn){ btn.disabled = false; btn.textContent = originalText; }
-      if(response && response.code){
+      if(!response){ return null; }
+      if(response.code){
         showToast("결제가 완료되지 않았어요: " + (response.message || response.code));
         return null;
       }
@@ -3022,7 +3123,7 @@
         '<div class="mypage-profile-card logged-in">' +
           '<div class="mpc-avatar">👤</div>' +
           '<div class="mpc-body">' +
-            '<div class="mpc-name">' + currentUser.nickname + '님</div>' +
+            '<div class="mpc-name">' + escapeHtmlText(currentUser.nickname) + '님</div>' +
             '<div class="mpc-sub">💬 카카오 계정으로 로그인됐어요 · 포인트가 안전하게 보관돼요</div>' +
           '</div>' +
           '<button class="mpc-action" id="mypageLogoutBtn">로그아웃</button>' +
@@ -3213,7 +3314,7 @@
       comboPayBtn.addEventListener("click", async function(){
         if(!selectedComboEntry || !comboMbtiType) return;
         var btn = this;
-        var paymentId = await payForReportAsync(COMBO_REPORT_PRICE_KRW, "육각형×MBTI 콤보 리포트", btn);
+        var paymentId = await payForReportAsync(COMBO_REPORT_PRICE_KRW, "육각형×MBTI 콤보 리포트", btn, { kind:"combo", date: selectedComboEntry.date, mbti: comboMbtiType });
         if(!paymentId) return;
         markComboUnlocked(selectedComboEntry.date, comboMbtiType);
         showToast("결제가 완료됐어요 🎉");
@@ -3548,7 +3649,7 @@
   });
   document.getElementById("boDirectPayBtn").addEventListener("click", async function(){
     var btn = this;
-    var paymentId = await payForReportAsync(BURNOUT_REPORT_PRICE_KRW, "번아웃 상세 회복 리포트", btn);
+    var paymentId = await payForReportAsync(BURNOUT_REPORT_PRICE_KRW, "번아웃 상세 회복 리포트", btn, { kind:"burnout", date: currentBurnoutEntryDate });
     if(!paymentId) return;
     if(currentBurnoutEntryDate != null){ markBurnoutReportUnlocked(currentBurnoutEntryDate); }
     showToast("결제가 완료됐어요 🎉");
@@ -3811,7 +3912,7 @@
   });
   document.getElementById("dtDirectPayBtn").addEventListener("click", async function(){
     var btn = this;
-    var paymentId = await payForReportAsync(DIET_REPORT_PRICE_KRW, "다이어트 습관 상세 코칭 리포트", btn);
+    var paymentId = await payForReportAsync(DIET_REPORT_PRICE_KRW, "다이어트 습관 상세 코칭 리포트", btn, { kind:"diet", date: currentDietEntryDate });
     if(!paymentId) return;
     if(currentDietEntryDate != null){ markDietReportUnlocked(currentDietEntryDate); }
     showToast("결제가 완료됐어요 🎉");
@@ -4089,7 +4190,7 @@
   });
   document.getElementById("dgDirectPayBtn").addEventListener("click", async function(){
     var btn = this;
-    var paymentId = await payForReportAsync(DIGITAL_REPORT_PRICE_KRW, "디지털·SNS 중독 상세 리포트", btn);
+    var paymentId = await payForReportAsync(DIGITAL_REPORT_PRICE_KRW, "디지털·SNS 중독 상세 리포트", btn, { kind:"digital", date: currentDigitalEntryDate });
     if(!paymentId) return;
     if(currentDigitalEntryDate != null){ markDigitalReportUnlocked(currentDigitalEntryDate); }
     showToast("결제가 완료됐어요 🎉");
@@ -4367,7 +4468,7 @@
   });
   document.getElementById("prDirectPayBtn").addEventListener("click", async function(){
     var btn = this;
-    var paymentId = await payForReportAsync(PROCRAST_REPORT_PRICE_KRW, "미루기 유형 상세 리포트", btn);
+    var paymentId = await payForReportAsync(PROCRAST_REPORT_PRICE_KRW, "미루기 유형 상세 리포트", btn, { kind:"procrast", date: currentProcrastEntryDate });
     if(!paymentId) return;
     if(currentProcrastEntryDate != null){ markProcrastReportUnlocked(currentProcrastEntryDate); }
     showToast("결제가 완료됐어요 🎉");
@@ -4417,10 +4518,69 @@
     if(currentUser && justLoggedIn) showToast(currentUser.nickname + "님 환영해요 🎉");
   });
 
+  // 모바일 결제 후 돌아온 경우 (?paymentId=...&code=...) — 결제한 리포트를 열어줘요
+  function openHistoryResult(kind, date){
+    var src = getHistorySources().filter(function(x){ return x.kind === kind; })[0];
+    if(!src || date == null) return false;
+    var entry = src.load().filter(function(e){ return e.date === date; })[0];
+    if(!entry) return false;
+    src.setEntry(entry.date);
+    src.render(entry);
+    showScreen(src.resultScreen);
+    return true;
+  }
+  function handlePaymentRedirect(){
+    var params = new URLSearchParams(window.location.search);
+    var paidId = params.get("paymentId");
+    if(!paidId) return false;
+    var errCode = params.get("code");
+    var errMsg = params.get("message");
+    try{ history.replaceState(null, "", window.location.pathname); } catch(e){}
+    var pending = null;
+    try{ pending = JSON.parse(localStorage.getItem(PENDING_PAY_KEY) || "null"); } catch(e){}
+    try{ localStorage.removeItem(PENDING_PAY_KEY); } catch(e){}
+    if(errCode){
+      showScreen("landing");
+      showToast("결제가 완료되지 않았어요: " + (errMsg || errCode));
+      return true;
+    }
+    if(!pending || pending.paymentId !== paidId || !pending.ctx){
+      showScreen("landing");
+      showToast("결제 확인에 문제가 있어요. 문의처로 연락해 주세요");
+      return true;
+    }
+    var ctx = pending.ctx;
+    var marks = { hexagon: markReportUnlocked, burnout: markBurnoutReportUnlocked, diet: markDietReportUnlocked,
+                  digital: markDigitalReportUnlocked, procrast: markProcrastReportUnlocked };
+    if(marks[ctx.kind]){
+      if(ctx.date != null) marks[ctx.kind](ctx.date);
+      if(!openHistoryResult(ctx.kind, ctx.date)) showScreen("landing");
+    } else if(ctx.kind === "allaccess"){
+      grantAllAccess();
+      renderStore();
+      showScreen("store");
+    } else if(ctx.kind === "combo"){
+      markComboUnlocked(ctx.date, ctx.mbti);
+      var hexEntry = loadHistory().filter(function(e){ return e.date === ctx.date; })[0];
+      if(hexEntry){ renderComboReportScreen(hexEntry, ctx.mbti); showScreen("combo-report"); }
+      else showScreen("landing");
+    } else if(ctx.kind === "quote"){
+      renderQuoteCard(pickRandomQuote());
+      showScreen("quote");
+    } else {
+      showScreen("landing");
+    }
+    showToast("결제가 완료됐어요 🎉");
+    return true;
+  }
+
   var sharedParam = new URLSearchParams(window.location.search).get("r");
   var sharedScores = sharedParam ? decodeScoresFromQuery(sharedParam) : null;
-  if(sharedScores){
-    renderResult(sharedScores, { save:false });
+  if(handlePaymentRedirect()){
+    // 결제 복귀 화면을 이미 보여줬어요
+  } else if(sharedScores){
+    currentResultEntryDate = null;
+    renderResult(sharedScores, { save:false, shared:true });
     showScreen("result");
   } else {
     showScreen("landing");
